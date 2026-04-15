@@ -1,5 +1,20 @@
 section {
   padding-top: 128px;
+  position: relative;
+}
+
+section::before {
+  z-index: -1;
+  content: "";
+  font-size: 72px;
+  color: gray;
+  opacity: 0.25;
+  position: absolute;
+  font-weight: 700;
+  top: -10px;
+  left: -30px;
+  /* line-height: 1; */
+  /* line-height ditambahkan agar konten ABOUT nya fit dan tidak ada ruang tersisa */
 }
 
 .btn.button {
@@ -7,7 +22,8 @@ section {
   border-radius: 24px;
 }
 
-.btn.button:hover {
+.btn.button:hover,
+.btn.button.active {
   background-color: black;
   color: white;
   border: 3px solid black;
@@ -28,10 +44,30 @@ section {
 .home .arrow img {
   width: 60px;
 }
+/* Sebenarnya tanpa menggunakan style css ini tetap akan sama hasilnya karena arrownya mempunyai ukuran asli kecil, tapi kalau di html bootstrapnya pakai justify-content-center (bukan align-items-center) maka image arrownya akan punya ukuran full containernya */
 
 #arrow {
   animation: upDown 2s ease-in-out infinite;
 }
+
+.about::before {
+  content: "About";
+}
+
+.about-exp-item-item {
+  margin-top: 32px;
+}
+
+.about-exp-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.about-exp-item-detail {
+  display: none;
+}
+/* Menggunakan display none agar saat awal membuka website itu tidak langsung terbuka itemnya atau p nya */
 
 @keyframes upDown {
   0% {
