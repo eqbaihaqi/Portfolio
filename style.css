@@ -69,6 +69,72 @@ section::before {
 }
 /* Menggunakan display none agar saat awal membuka website itu tidak langsung terbuka itemnya atau p nya */
 
+.work::before {
+  content: "Work";
+}
+
+.work-img {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  /* Kita buat dulu grid areanya di bawah beda bracket */
+  grid-template-areas:
+    "work-1 work-2"
+    "work-3 work-3";
+  gap: 16px;
+}
+
+.work-img img {
+  width: 100%;
+}
+
+/* .work-img-item dan .work-img-item:hover::after digunakan untuk animasi gambar, agar ketika mouse ke arah gambar akan muncul tulisan serta backgroundnya jadi hitam transparan */
+.work-img-item {
+  position: relative;
+}
+
+.work-img-item:hover::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Menambahkan item di bawah ini agar tulisan berada di tengah dan mudah terbaca */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 24px;
+  font-weight: 500;
+}
+/* Sebelumnya .work-img-item dan .work-img-item:hover::after belum berjalan karena kita belum mengubah pada img di class col work-img di html */
+
+#work-1 {
+  grid-area: work-1;
+}
+
+#work-1:hover::after {
+  content: "Web Project";
+}
+/* Melanjutkan code dari .work-img-item dan .work-img-item:hover::after untuk menambahkan tulisan pada gambar yang di hover, tapi disini belum terlalu kelihatan karena berada pada pojok kiri atas, maka dari itu kita sesuaikan dulu di .work-img-item:hover::after dengan menambahkan display dll */
+
+#work-2 {
+  grid-area: work-2;
+}
+
+#work-2:hover::after {
+  content: "Mobile Project";
+}
+
+#work-3 {
+  grid-area: work-3;
+}
+
+#work-3:hover::after {
+  content: "UI/UX Project";
+}
+
 @keyframes upDown {
   0% {
     transform: translateY(0);
