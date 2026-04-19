@@ -26,3 +26,40 @@ function toggleDetail(e) {
     $(target).html("Less Info").addClass("active"); // Ini untuk mengubah text pada element yang di klik menjadi "Less Info" dan menambahkan class active pada element tersebut
   }
 }
+
+function onFormSubmit(e) {
+  e.preventDefault(); // Ini untuk mencegah form submit secara default
+  const email = $("#inp_email");
+  const subject = $("#inp_subject");
+  const message = $("#inp_message");
+
+  // console.log($(subject).val()); // Ini untuk melihat value dari input subject di console
+
+  if (!$(email).val()) {
+    alert("Email is required");
+  } else if (!$(subject).val()) {
+    alert("Subject is required");
+  } else if (!$(message).val()) {
+    alert("Message is required");
+  } else {
+    alert("Form submitted successfully!");
+    // Setelah submit kita kosongkan inputan
+    email.val("");
+    subject.val("");
+    message.val("");
+  }
+
+  // Cara kedua di bawah ini berdasarkan saran ai vscode
+  // if (!email.val() || !subject.val() || !message.val()) {
+  //   alert("Please fill all the fields");
+  //   return;
+  // } else {
+  //   alert("Thank you for your message!");
+  //   // Setelah submit kita kosongkan inputan
+  //   email.val("");
+  //   subject.val("");
+  //   message.val("");
+  // }
+
+  // Cara ketiga menggunakan property required pada inputan di html, jadi kita tidak perlu membuat validasi seperti di atas karena sudah otomatis akan menampilkan pesan error jika ada inputan yang kosong tapi kekurangannya jika ada orang lain yang menghapus property required pada inputan tersebut maka validasi tidak akan berfungsi, jadi cara ini kurang aman jika digunakan untuk form yang penting seperti login atau register tapi untuk form contact seperti ini masih bisa digunakan
+}
