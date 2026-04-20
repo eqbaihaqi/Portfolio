@@ -12,7 +12,7 @@
 </head>
 
 <body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top">
         <div class="container">
             <a class="navbar-brand fs-4 fw-bold" href="#">Muh Baihaqi</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -22,16 +22,16 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link active" aria-current="page" href="#home">Home</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">About</a>
+                        <a class="nav-link" href="#about">About</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Work</a>
+                        <a class="nav-link" href="#work">Work</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Contact</a>
+                        <a class="nav-link" href="#contact">Contact</a>
                     </li>
                 </ul>
             </div>
@@ -39,22 +39,23 @@
     </nav>
 
     <section id="home" class="home container">
-        <div class="row d-flex align-items-center">
-            <div class="col-8">
+        <div class="row d-flex align-items-center flex-lg-row flex-column-reverse">
+            <!-- flex-md-row flex-column-reverse digunakan agar responsive, ketika layar dikecilkan akan atas bawah dan gambar ada di bagian atas. Harus menambahkan col-12 juga pada 2 kelas col di bawah -->
+            <div class="col-12 col-md-8">
                 <h3 class="fw-semibold">Hi! I am</h3>
                 <h1 class="fw-bold">Muhammad Baihaqi</h1>
                 <p>I am Fulstack Developer based in Indonesia</p>
                 <a class="btn button" href="images/potrait.png" download>Resume</a>
             </div>
-            <div class="col-4">
+            <div class="col-12 col-md-4 d-flex justify-content-lg-end justify-content-center">
                 <img src="images/potrait.png" alt="Potrait">
             </div>
         </div>
 
-        <div class="arrow w-100 d-flex align-items-center flex-column mt-5">
-            <a class="text-decoration-none text-dark" href="#about">More Info</a>
+        <a href="#about" class="text-decoration-none arrow w-100 d-flex align-items-center flex-column mt-5">
+            <div class="text-dark">More Info</div>
             <img id="arrow" class="mt-2" src="images/arrow.svg" alt="arrow icon">
-        </div>
+        </a>
     </section>
 
     <section id="about" class="about container">
@@ -104,14 +105,14 @@
 
     <section id="work" class="work container">
         <div class="row d-flex align-items-center gap-5">
-            <div class="col">
+            <div class="col-12 col-5">
                 <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Laudantium deserunt officia impedit quae
                     eos debitis magnam necessitatibus soluta ea repellat quibusdam dolorem illum cum, ratione
                     repellendus, ducimus enim nam consequuntur assumenda magni cumque expedita corrupti. Ducimus libero
                     consequatur fugiat architecto sint non at facilis ex, explicabo repellendus. Eaque, quo aspernatur.
                 </p>
             </div>
-            <div class="col work-img">
+            <div class="col-12 col-6 work-img">
                 <!-- <img src="images/work-1.png" alt="work-1" id="work-1">
                 <img src="images/work-2.png" alt="work-2" id="work-2">
                 <img src="images/work-3.png" alt="work-3" id="work-3"> -->
@@ -131,7 +132,7 @@
 
     <section id="contact" class="contact container">
         <div class="row d-flex align-items-center gap-5">
-            <div class="col">
+            <div class="col-12 col-lg-6">
                 <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Tempora amet incidunt nemo sequi fugiat
                     magni repellendus beatae, ipsa corrupti cupiditate aut pariatur, aperiam fugit, vitae exercitationem
                     sapiente minus molestiae fuga nisi. Tenetur animi, consectetur hic eveniet cupiditate adipisci
@@ -139,20 +140,20 @@
                     nam.</p>
                 <div class="row">
                     <div class="col d-flex align-items-center">
-                        <img src="images/Facebook.svg" alt="Facebook icon">
-                        <p>Baihaqi</p>
+                        <img class="w-25" src="images/Facebook.svg" alt="Facebook icon">
+                        <p class="mb-0 ms-2">Baihaqi</p>
                     </div>
                     <div class="col d-flex align-items-center">
-                        <img src="images/Instagram.svg" alt="Instagram icon">
-                        <p>@baihaqi</p>
+                        <img class="w-25" src="images/Instagram.svg" alt="Instagram icon">
+                        <p class="mb-0 ms-2">@baihaqi</p>
                     </div>
                     <div class="col d-flex align-items-center">
-                        <img src="images/Twitter.svg" alt="Twitter icon">
-                        <p>@baihaqi</p>
+                        <img class="w-25" src="images/Twitter.svg" alt="Twitter icon">
+                        <p class="mb-0 ms-2">@baihaqi</p>
                     </div>
                 </div>
             </div>
-            <div class="col">
+            <div class="col-12 col-lg-5">
                 <form class="contact-form" onsubmit="onFormSubmit(event)">
                     <div class="mb-3">
                         <label for="inp_email" class="form-label">Email address</label>
